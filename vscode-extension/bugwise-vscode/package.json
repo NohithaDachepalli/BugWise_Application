@@ -1,0 +1,86 @@
+{
+    "name":  "bugwise-vscode",
+    "displayName":  "BugWise",
+    "description":  "Report bugs from VS Code to your live BugWise deployment.",
+    "version":  "0.0.1",
+    "publisher":  "local-dev",
+    "engines":  {
+                    "vscode":  "^1.90.0"
+                },
+    "categories":  [
+                       "Other"
+                   ],
+    "activationEvents":  [
+                             "onCommand:bugwise.configureConnection",
+                             "onCommand:bugwise.reportBug",
+                             "onCommand:bugwise.showRecentBugs",
+                             "onCommand:bugwise.openDashboard"
+                         ],
+    "main":  "./extension.js",
+    "contributes":  {
+                        "commands":  [
+                                         {
+                                             "command":  "bugwise.configureConnection",
+                                             "title":  "BugWise: Configure Connection"
+                                         },
+                                         {
+                                             "command":  "bugwise.reportBug",
+                                             "title":  "BugWise: Report Bug"
+                                         },
+                                         {
+                                             "command":  "bugwise.showRecentBugs",
+                                             "title":  "BugWise: Show Recent Bugs"
+                                         },
+                                         {
+                                             "command":  "bugwise.openDashboard",
+                                             "title":  "BugWise: Open Dashboard"
+                                         }
+                                     ],
+                        "configuration":  {
+                                              "title":  "BugWise",
+                                              "properties":  {
+                                                                 "bugwise.baseUrl":  {
+                                                                                         "type":  "string",
+                                                                                         "default":  "",
+                                                                                         "description":  "Your deployed BugWise base URL, for example https://your-app.vercel.app"
+                                                                                     },
+                                                                 "bugwise.apiKey":  {
+                                                                                        "type":  "string",
+                                                                                        "default":  "",
+                                                                                        "markdownDescription":  "Legacy shared secret support. Prefer bugwise.apiToken for personal access tokens."
+                                                                                    },
+                                                                 "bugwise.defaultPriority":  {
+                                                                                                 "type":  "string",
+                                                                                                 "enum":  [
+                                                                                                              "Low",
+                                                                                                              "Medium",
+                                                                                                              "High"
+                                                                                                          ],
+                                                                                                 "default":  "Medium",
+                                                                                                 "description":  "Default priority used when reporting a bug."
+                                                                                             },
+                                                                 "bugwise.reporterName":  {
+                                                                                              "type":  "string",
+                                                                                              "default":  "",
+                                                                                              "description":  "Optional display name attached to bug reports."
+                                                                                          },
+                                                                 "bugwise.reporterEmail":  {
+                                                                                               "type":  "string",
+                                                                                               "default":  "",
+                                                                                               "description":  "Optional email attached to bug reports."
+                                                                                           },
+                                                                 "bugwise.apiToken":  {
+                                                                                          "type":  "string",
+                                                                                          "default":  "",
+                                                                                          "markdownDescription":  "Personal access token created in BugWise under Extension Tokens."
+                                                                                      }
+                                                             }
+                                          }
+                    },
+    "scripts":  {
+                    "lint":  "node --check extension.js"
+                },
+    "devDependencies":  {
+                            "@types/vscode":  "^1.90.0"
+                        }
+}
